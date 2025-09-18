@@ -1,0 +1,13 @@
+# Initialize these variables with your values.
+
+$subscriptionId = 'xx'
+$storageAccountKey = 'xx'
+$containerName = '<original_container_that_contains_page_blobs>'
+$srcblobName = '<name_for_source>'
+$destcontainerName = '<name_for_destination_container>'
+$destblobName = '<name_for_destination_block_blob>'
+$destTier = 'hot'
+
+$ctx = New-AzStorageContext -StorageAccountName 'snapshottestsa' -StorageAccountKey $storageAccountKey
+
+Copy-AzStorageBlob -SrcContainer $containerName -SrcBlob $srcblobName -Context $ctx -DestContainer $destcontainerName -DestBlob $destblobName -DestContext $ctx -DestBlobType Block -StandardBlobTier $destTier
